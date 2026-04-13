@@ -1,0 +1,243 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 32px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Blobs decorativos */
+.blobA, .blobB, .blobC {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+}
+.blobA {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #f4c6cb55, transparent);
+  top: -100px; right: -100px;
+}
+.blobB {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #c8e6d555, transparent);
+  bottom: -80px; left: -80px;
+}
+.blobC {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #ddd0ef44, transparent);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Contenido */
+.content {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Texto */
+.nombre {
+  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  line-height: 1.1;
+  margin-bottom: 16px;
+  margin-top: 8px;
+}
+.apellido {
+  font-style: italic;
+  color: var(--gris-suave);
+}
+
+.rolRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+.rolStatic { color: var(--gris-suave); }
+.rolDynamic {
+  font-weight: 500;
+  color: var(--oscuro);
+  animation: fadeUp 0.4s ease;
+  padding: 2px 14px;
+  background: var(--rosa);
+  border-radius: 50px;
+}
+
+.tagline {
+  color: var(--gris-suave);
+  font-size: 0.95rem;
+  max-width: 420px;
+  margin-bottom: 32px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.badge {
+  font-size: 0.78rem;
+  padding: 6px 14px;
+  border-radius: 50px;
+  color: var(--gris-texto);
+  font-weight: 500;
+  border: 1px solid rgba(180,150,160,0.25);
+}
+
+/* Foto */
+.photoWrapper {
+  display: flex;
+  justify-content: center;
+}
+.photoFrame {
+  position: relative;
+  width: 340px;
+  height: 380px;
+}
+.photoInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--rosa), var(--durazno));
+  box-shadow: 0 20px 60px var(--sombra);
+  animation: pulsar 6s ease-in-out infinite;
+}
+.photoInner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Placeholder para cuando no hay foto */
+.photoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.photoInitials {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  color: white;
+  font-style: italic;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+}
+.photoHint {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Chips flotantes */
+.floatChip {
+  position: absolute;
+  background: white;
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--gris-texto);
+  box-shadow: 0 8px 24px var(--sombra);
+  white-space: nowrap;
+  animation: flotar 4s ease-in-out infinite;
+}
+.chip1 { top: -16px; left: -24px; animation-delay: 0s; }
+.chip2 { top: 40%; right: -30px; animation-delay: 0.8s; }
+.chip3 { bottom: 10px; left: -10px; animation-delay: 1.6s; }
+
+/* Orbs */
+.orbA, .orbB {
+  position: absolute;
+  border-radius: 50%;
+}
+.orbA {
+  width: 80px; height: 80px;
+  background: var(--menta);
+  top: -30px; right: 20px;
+  opacity: 0.6;
+  animation: flotar 5s ease-in-out infinite;
+}
+.orbB {
+  width: 50px; height: 50px;
+  background: var(--lila);
+  bottom: 40px; right: -20px;
+  opacity: 0.5;
+  animation: flotar 4s ease-in-out infinite reverse;
+}
+
+/* Scroll indicator */
+.scrollHint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.4;
+}
+.scrollHint span { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+.scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gris-suave), transparent);
+  animation: fadeUp 2s ease infinite alternate;
+}
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+@keyframes flotar { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+@keyframes pulsar { 0%,100% { border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%; } 50% { border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%; } }
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 48px;
+  }
+  .tagline { margin: 0 auto 32px; }
+  .btns { justify-content: center; }
+  .badges { justify-content: center; }
+  .photoFrame { width: 280px; height: 310px; }
+  .chip2 { right: -10px; }
+}
+
+@media (max-width: 480px) {
+  .photoFrame { width: 240px; height: 270px; }
+  .floatChip { font-size: 0.7rem; padding: 6px 12px; }
+  .chip1 { left: 0; }
+  .chip3 { left: 0; }
+}

@@ -1,0 +1,113 @@
+.card {
+  background: var(--blanco, #fff);
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid rgba(180,150,160,0.1);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px var(--sombra);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px var(--sombra-hover);
+  border-color: var(--card-color, var(--rosa));
+}
+
+.cardTop {
+  background: var(--card-color, var(--rosa));
+  padding: 28px 24px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.emoji {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.categoria {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  background: rgba(255,255,255,0.6);
+  padding: 4px 12px;
+  border-radius: 50px;
+  color: var(--gris-texto);
+  font-weight: 500;
+}
+
+.cardBody {
+  padding: 24px;
+  flex: 1;
+}
+
+.titulo {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  color: var(--oscuro);
+}
+
+.desc {
+  font-size: 0.875rem;
+  color: var(--gris-suave);
+  line-height: 1.75;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions {
+  padding: 16px 24px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid rgba(180,150,160,0.1);
+  flex-wrap: wrap;
+}
+
+.expandBtn {
+  background: none;
+  color: var(--gris-suave);
+  font-size: 0.82rem;
+  padding: 6px 0;
+  transition: color 0.2s;
+}
+.expandBtn:hover { color: var(--oscuro); }
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.linkBtn {
+  font-size: 0.82rem;
+  padding: 9px 18px;
+  border: 1.5px solid var(--oscuro);
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+.linkBtn:hover {
+  background: var(--oscuro);
+  color: var(--crema);
+}
+
+.wip {
+  font-size: 0.8rem;
+  color: var(--gris-suave);
+  padding: 6px 14px;
+  background: var(--crema);
+  border-radius: 50px;
+}

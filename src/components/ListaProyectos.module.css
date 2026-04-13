@@ -1,0 +1,97 @@
+.section {
+  background: var(--crema);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 48px;
+}
+
+.filtroBtn {
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  background: var(--blanco, #fff);
+  color: var(--gris-texto);
+  border: 1.5px solid rgba(180, 150, 160, 0.2);
+  transition: all 0.25s ease;
+}
+
+.filtroBtn:hover {
+  border-color: var(--rosa);
+  color: var(--oscuro);
+  transform: translateY(-2px);
+}
+
+.filtroBtn.activo {
+  background: var(--oscuro);
+  color: var(--crema);
+  border-color: var(--oscuro);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gris-suave);
+}
+
+.empty span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.masProyectos {
+  display: flex;
+  justify-content: center;
+}
+
+.masCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--blanco, #fff);
+  border: 1.5px dashed var(--rosa);
+  border-radius: 20px;
+  padding: 24px 36px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.masIcono {
+  font-size: 2.2rem;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.masCard strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--oscuro);
+  margin-bottom: 4px;
+}
+
+.masCard p {
+  font-size: 0.83rem;
+  color: var(--gris-suave);
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .masCard { flex-direction: column; text-align: center; }
+}

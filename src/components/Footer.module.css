@@ -1,0 +1,116 @@
+.footer {
+  background: var(--oscuro);
+  color: var(--crema);
+  padding: 80px 24px 40px;
+}
+
+.footer .tag-deco {
+  color: rgba(250, 247, 242, 0.45);
+}
+
+.cta {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.ctaTitle {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--crema);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.ctaText {
+  color: rgba(250, 247, 242, 0.6);
+  max-width: 480px;
+  margin: 0 auto 32px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+/* Tarjetas de contacto */
+.contactos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 60px;
+}
+
+.contactCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(250, 247, 242, 0.06);
+  border: 1px solid rgba(250, 247, 242, 0.1);
+  color: var(--crema);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.contactCard:hover {
+  background: var(--c, rgba(244, 198, 203, 0.15));
+  border-color: var(--c, rgba(244, 198, 203, 0.4));
+  transform: translateY(-4px);
+}
+
+.contactIcono {
+  font-size: 1.4rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contactNombre {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(250, 247, 242, 0.4);
+  margin-bottom: 2px;
+}
+
+.contactLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.arrow {
+  margin-left: auto;
+  opacity: 0.3;
+  transition: all 0.3s;
+}
+
+.contactCard:hover .arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Barra inferior */
+.bottom {
+  border-top: 1px solid rgba(250, 247, 242, 0.1);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: rgba(250, 247, 242, 0.4);
+}
+
+.hecho {
+  color: rgba(250, 247, 242, 0.3);
+}
+
+@media (max-width: 600px) {
+  .contactos { grid-template-columns: 1fr; }
+  .bottom { flex-direction: column; text-align: center; }
+}
